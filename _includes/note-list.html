@@ -1,0 +1,8 @@
+<ul class="note-list">
+{% for entry in include.entries %}
+  <li>
+    <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+    <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%Y-%m-%d' }}</time>
+  </li>
+{% endfor %}
+</ul>

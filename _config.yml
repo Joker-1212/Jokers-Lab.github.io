@@ -1,0 +1,29 @@
+title: Joker's Lab
+description: 数学与算法学习笔记、学习计划和实验项目
+lang: zh-CN
+url: https://joker-1212.github.io
+baseurl: /Jokers-Lab.github.io
+theme: minima
+header_pages:
+  - notes/index.md
+  - projects/index.md
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: page
+      topic: 未分类
+sass:
+  style: compressed
+exclude:
+  - AGENT.md
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
