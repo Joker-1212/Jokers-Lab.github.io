@@ -31,7 +31,7 @@ topic: 电磁学笔记
 
 #### （1）梯度 Gradient
 
-`\boxed{ \nabla f= \frac{\partial f}{\partial x}\mathbf e_x+ \frac{\partial f}{\partial y}\mathbf e_y+ \frac{\partial f}{\partial z}\mathbf e_z }`
+`\boxed{ \nabla f= \dfrac{\partial f}{\partial x}\mathbf e_x+ \dfrac{\partial f}{\partial y}\mathbf e_y+ \dfrac{\partial f}{\partial z}\mathbf e_z }`
 {: .equation }
 
 由全微分可得
@@ -41,26 +41,26 @@ topic: 电磁学笔记
 
 沿单位矢量 `\mathbf n` 的方向导数为
 
-`\frac{\partial f}{\partial n} =\nabla f\cdot\mathbf n.`
+`\dfrac{\partial f}{\partial n} =\nabla f\cdot\mathbf n.`
 {: .equation }
 
 物理意义为标量场增长最快的方向及其变化率。
 
 #### （2）散度 Divergence
 
-`\boxed{ \nabla\cdot\mathbf A =\frac{\partial A_x}{\partial x} +\frac{\partial A_y}{\partial y} +\frac{\partial A_z}{\partial z} }`
+`\boxed{ \nabla\cdot\mathbf A =\dfrac{\partial A_x}{\partial x} +\dfrac{\partial A_y}{\partial y} +\dfrac{\partial A_z}{\partial z} }`
 {: .equation }
 
 其坐标无关定义为
 
-`\nabla\cdot\mathbf A =\lim_{\Delta V\to0} \frac{\displaystyle\oiint_{\partial\Delta V} \mathbf A\cdot d\mathbf S}{\Delta V}.`
+`\nabla\cdot\mathbf A =\lim_{\Delta V\to0} \dfrac{\displaystyle\oiint_{\partial\Delta V} \mathbf A\cdot d\mathbf S}{\Delta V}.`
 {: .equation }
 
 **推导思想：**取一个无穷小长方体，将相对两个面的通量作差并进行一阶泰勒展开。
 
 例如 `x` 方向的净流出通量为
 
-`\begin{aligned} d\Phi_x &=[A_x(x+dx)-A_x(x)]\,dy\,dz\\ &=\frac{\partial A_x}{\partial x}dV. \end{aligned}`
+`\begin{aligned} d\Phi_x &=[A_x(x+dx)-A_x(x)]\,dy\,dz\\ &=\dfrac{\partial A_x}{\partial x}dV. \end{aligned}`
 {: .equation }
 
 三个方向相加即可得到散度。
@@ -72,7 +72,7 @@ topic: 电磁学笔记
 
 其几何定义为
 
-`(\nabla\times\mathbf A)\cdot\mathbf n =\lim_{\Delta S\to0} \frac{\displaystyle\oint_{\partial\Delta S} \mathbf A\cdot d\mathbf l}{\Delta S}.`
+`(\nabla\times\mathbf A)\cdot\mathbf n =\lim_{\Delta S\to0} \dfrac{\displaystyle\oint_{\partial\Delta S} \mathbf A\cdot d\mathbf l}{\Delta S}.`
 {: .equation }
 
 推导方法与散度类似，取无穷小矩形回路，将四条边上的积分相加。
@@ -126,13 +126,13 @@ topic: 电磁学笔记
 
 则
 
-`\nabla R=\frac{\mathbf R}{R}`
+`\nabla R=\dfrac{\mathbf R}{R}`
 {: .equation }
 
-`\boxed{ \nabla\frac1R=-\frac{\mathbf R}{R^3} }`
+`\boxed{ \nabla\dfrac{1}{R}=-\dfrac{\mathbf R}{R^3} }`
 {: .equation }
 
-`\boxed{ \nabla'\frac1R=\frac{\mathbf R}{R^3} }`
+`\boxed{ \nabla'\dfrac{1}{R}=\dfrac{\mathbf R}{R^3} }`
 {: .equation }
 
 其中 `\nabla` 对场点求导，`\nabla'` 对源点求导。
@@ -141,9 +141,9 @@ topic: 电磁学笔记
 
 ### 1.5 狄拉克 δ 函数与基本解
 
-把总电荷为 `Q` 的均匀带电球缩到一点。半径为 `a` 时，球内密度为 `3Q/(4\pi a^3)`，球外为零。对任意光滑且有紧支撑的试验函数 `f`，有
+把总电荷为 `Q` 的均匀带电球缩到一点。半径为 `a` 时，球内密度为 `\dfrac{3Q}{4\pi a^3}`，球外为零。对任意光滑且有紧支撑的试验函数 `f`，有
 
-`\int\rho_a f\,dV =Q\frac{\int_{|\mathbf r-\mathbf r_0|<a} f\,dV}{4\pi a^3/3} \longrightarrow Q f(\mathbf r_0).`
+`\int\rho_a f\,dV =Q\dfrac{\int_{|\mathbf r-\mathbf r_0|<a} f\,dV}{\tfrac{4\pi a^3}{3}} \longrightarrow Q f(\mathbf r_0).`
 {: .equation }
 
 右边用到了连续函数在小球内的平均值趋于球心值。这个极限定义了点电荷的密度 `Q\delta^{(3)}(\mathbf r-\mathbf r_0)`。δ 是分布，它的含义由积分中的取值作用给出。
@@ -153,24 +153,24 @@ topic: 电磁学笔记
 
 电磁学中非常重要的恒等式为
 
-`\boxed{ \nabla\cdot\frac{\mathbf R}{R^3} =4\pi\delta^{(3)}(\mathbf R) }`
+`\boxed{ \nabla\cdot\dfrac{\mathbf R}{R^3} =4\pi\delta^{(3)}(\mathbf R) }`
 {: .equation }
 
 等价地，
 
-`\boxed{ \nabla^2\frac1R=-4\pi\delta^{(3)}(\mathbf R) }`
+`\boxed{ \nabla^2\dfrac{1}{R}=-4\pi\delta^{(3)}(\mathbf R) }`
 {: .equation }
 
 **推导过程：**
 
 当 `R\neq0` 时，利用球坐标下的散度公式，
 
-`\nabla\cdot\frac{\mathbf e_R}{R^2} =\frac1{R^2}\frac{\partial}{\partial R} \left(R^2\frac1{R^2}\right)=0.`
+`\nabla\cdot\dfrac{\mathbf e_R}{R^2} =\dfrac{1}{R^2}\dfrac{\partial}{\partial R} \left(R^2\dfrac{1}{R^2}\right)=0.`
 {: .equation }
 
 但是对包围原点的球面，
 
-`\oiint_S\frac{\mathbf e_R}{R^2} \cdot d\mathbf S =\frac1{R^2}4\pi R^2=4\pi.`
+`\oiint_S\dfrac{\mathbf e_R}{R^2} \cdot d\mathbf S =\dfrac{1}{R^2}4\pi R^2=4\pi.`
 {: .equation }
 
 因此散度在原点以外处处为零，却在包含原点的区域内具有总量 `4\pi`。用广义函数表示，即得到上述结果。
@@ -190,9 +190,9 @@ topic: 电磁学笔记
 
 | 分布 | 密度 | 电荷微元 |
 |---|---|---|
-| 线分布 | `\lambda=dq/dl` | `dq=\lambda dl` |
-| 面分布 | `\sigma=dq/dS` | `dq=\sigma dS` |
-| 体分布 | `\rho=dq/dV` | `dq=\rho dV` |
+| 线分布 | `\lambda=\dfrac{dq}{dl}` | `dq=\lambda dl` |
+| 面分布 | `\sigma=\dfrac{dq}{dS}` | `dq=\sigma dS` |
+| 体分布 | `\rho=\dfrac{dq}{dV}` | `dq=\rho dV` |
 
 对于离散点电荷，也可以统一写为
 
@@ -201,7 +201,7 @@ topic: 电磁学笔记
 
 ### 2.2 电流与电流密度
 
-`\boxed{I=\frac{dq}{dt}}`
+`\boxed{I=\dfrac{dq}{dt}}`
 {: .equation }
 
 设载流子的数密度为 `n`，电荷为 `q`，平均漂移速度为 `\mathbf v`。
@@ -231,23 +231,23 @@ topic: 电磁学笔记
 `\boxed{ I\,d\mathbf l' \longleftrightarrow \mathbf K\,dS' \longleftrightarrow \mathbf J\,dV' }`
 {: .equation }
 
-其中 `\mathbf K` 为面电流密度，单位为 `\mathrm{A/m}`。
+其中 `\mathbf K` 为面电流密度，单位为 `\dfrac{\mathrm A}{\mathrm m}`。
 
 ### 2.3 电荷守恒与连续性方程
 
 对于任意固定闭合区域 `V`，流出的电流等于内部电荷的减少率。
 
-`\oiint_{\partial V}\mathbf J\cdot d\mathbf S =-\frac{d}{dt}\iiint_V\rho\,dV.`
+`\oiint_{\partial V}\mathbf J\cdot d\mathbf S =-\dfrac{d}{dt}\iiint_V\rho\,dV.`
 {: .equation }
 
 使用散度定理，
 
-`\iiint_V \left( \nabla\cdot\mathbf J+ \frac{\partial\rho}{\partial t} \right)dV=0.`
+`\iiint_V \left( \nabla\cdot\mathbf J+ \dfrac{\partial\rho}{\partial t} \right)dV=0.`
 {: .equation }
 
 由于区域任意，
 
-`\boxed{ \nabla\cdot\mathbf J+ \frac{\partial\rho}{\partial t}=0 }`
+`\boxed{ \nabla\cdot\mathbf J+ \dfrac{\partial\rho}{\partial t}=0 }`
 {: .equation }
 
 对于稳恒电流，
@@ -266,22 +266,22 @@ topic: 电磁学笔记
 
 真空中两个静止点电荷间的作用力为
 
-`\boxed{ \mathbf F_{1\to2} =\frac1{4\pi\varepsilon_0} \frac{q_1q_2}{|\mathbf r_2-\mathbf r_1|^3} (\mathbf r_2-\mathbf r_1) }`
+`\boxed{ \mathbf F_{1\to2} =\dfrac{1}{4\pi\varepsilon_0} \dfrac{q_1q_2}{|\mathbf r_2-\mathbf r_1|^3} (\mathbf r_2-\mathbf r_1) }`
 {: .equation }
 
 定义电场强度
 
-`\mathbf E=\lim_{q_0\to0}\frac{\mathbf F}{q_0}.`
+`\mathbf E=\lim_{q_0\to0}\dfrac{\mathbf F}{q_0}.`
 {: .equation }
 
 得到点电荷的电场
 
-`\boxed{ \mathbf E(\mathbf r) =\frac1{4\pi\varepsilon_0} \frac{q\mathbf R}{R^3} }`
+`\boxed{ \mathbf E(\mathbf r) =\dfrac{1}{4\pi\varepsilon_0} \dfrac{q\mathbf R}{R^3} }`
 {: .equation }
 
 利用叠加原理，
 
-`\boxed{ \mathbf E(\mathbf r) =\frac1{4\pi\varepsilon_0} \iiint \frac{\rho(\mathbf r')\mathbf R}{R^3}dV' }`
+`\boxed{ \mathbf E(\mathbf r) =\dfrac{1}{4\pi\varepsilon_0} \iiint \dfrac{\rho(\mathbf r')\mathbf R}{R^3}dV' }`
 {: .equation }
 
 线电荷、面电荷的情况只需替换相应的积分微元。
@@ -290,17 +290,17 @@ topic: 电磁学笔记
 
 稳恒电流元产生的磁感应强度为
 
-`\boxed{ d\mathbf B =\frac{\mu_0}{4\pi} \frac{I\,d\mathbf l'\times\mathbf R}{R^3} }`
+`\boxed{ d\mathbf B =\dfrac{\mu_0}{4\pi} \dfrac{I\,d\mathbf l'\times\mathbf R}{R^3} }`
 {: .equation }
 
 对整个电流回路积分，
 
-`\boxed{ \mathbf B(\mathbf r) =\frac{\mu_0 I}{4\pi} \oint_L \frac{d\mathbf l'\times\mathbf R}{R^3} }`
+`\boxed{ \mathbf B(\mathbf r) =\dfrac{\mu_0 I}{4\pi} \oint_L \dfrac{d\mathbf l'\times\mathbf R}{R^3} }`
 {: .equation }
 
 体电流形式为
 
-`\boxed{ \mathbf B(\mathbf r) =\frac{\mu_0}{4\pi} \iiint \frac{\mathbf J(\mathbf r')\times\mathbf R}{R^3}dV' }`
+`\boxed{ \mathbf B(\mathbf r) =\dfrac{\mu_0}{4\pi} \iiint \dfrac{\mathbf J(\mathbf r')\times\mathbf R}{R^3}dV' }`
 {: .equation }
 
 **怎样从线电流过渡到体电流？** 沿稳恒电流的流线取一束细电流管。管壁没有电流穿过，第 2 节的连续性方程保证同一管内各横截面的电流相同。取垂直于流线的截面 `dS_\perp`，切向单位矢量为 `\mathbf t`，则
@@ -320,7 +320,7 @@ topic: 电磁学笔记
 | 性质 | 电场 | 磁场 |
 |---|---|---|
 | 场源 | 电荷 | 稳恒电流 |
-| 积分核 | `\mathbf R/R^3` | `\mathbf R/R^3` |
+| 积分核 | `\dfrac{\mathbf R}{R^3}` | `\dfrac{\mathbf R}{R^3}` |
 | 运算 | 标量乘法 | 矢量叉乘 |
 | 场方向 | 沿径向 | 垂直于电流元与径向 |
 | 叠加原理 | 成立 | 成立 |
@@ -334,24 +334,24 @@ topic: 电磁学笔记
 
 #### 积分形式
 
-`\boxed{ \oiint_S\mathbf E\cdot d\mathbf S =\frac{Q_{\mathrm{in}}}{\varepsilon_0} }`
+`\boxed{ \oiint_S\mathbf E\cdot d\mathbf S =\dfrac{Q_{\mathrm{in}}}{\varepsilon_0} }`
 {: .equation }
 
 #### 推导一：立体角法
 
 点电荷通过面积元的电通量为
 
-`d\Phi_E =\frac{q}{4\pi\varepsilon_0} \frac{\cos\theta\,dS}{R^2}.`
+`d\Phi_E =\dfrac{q}{4\pi\varepsilon_0} \dfrac{\cos\theta\,dS}{R^2}.`
 {: .equation }
 
 利用有向立体角定义
 
-`d\Omega=\frac{\cos\theta\,dS}{R^2},`
+`d\Omega=\dfrac{\cos\theta\,dS}{R^2},`
 {: .equation }
 
 可得
 
-`d\Phi_E=\frac{q}{4\pi\varepsilon_0}d\Omega.`
+`d\Phi_E=\dfrac{q}{4\pi\varepsilon_0}d\Omega.`
 {: .equation }
 
 对于闭合曲面，
@@ -363,29 +363,29 @@ topic: 电磁学笔记
 
 #### 推导二：直接求散度
 
-`\begin{aligned} \nabla\cdot\mathbf E &=\frac1{4\pi\varepsilon_0} \iiint\rho(\mathbf r') \nabla\cdot\frac{\mathbf R}{R^3}dV'\\ &=\frac1{\varepsilon_0} \iiint\rho(\mathbf r') \delta^{(3)}(\mathbf r-\mathbf r')dV'. \end{aligned}`
+`\begin{aligned} \nabla\cdot\mathbf E &=\dfrac{1}{4\pi\varepsilon_0} \iiint\rho(\mathbf r') \nabla\cdot\dfrac{\mathbf R}{R^3}dV'\\ &=\dfrac{1}{\varepsilon_0} \iiint\rho(\mathbf r') \delta^{(3)}(\mathbf r-\mathbf r')dV'. \end{aligned}`
 {: .equation }
 
 得到微分形式
 
-`\boxed{\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0}}.`
+`\boxed{\nabla\cdot\mathbf E=\dfrac{\rho}{\varepsilon_0}}.`
 {: .equation }
 
 ### 4.2 静电场的环路定理
 
 根据
 
-`\frac{\mathbf R}{R^3} =-\nabla\frac1R,`
+`\dfrac{\mathbf R}{R^3} =-\nabla\dfrac{1}{R},`
 {: .equation }
 
 点电荷电场可以写成
 
-`\mathbf E =-\nabla\left(\frac{q}{4\pi\varepsilon_0R}\right).`
+`\mathbf E =-\nabla\left(\dfrac{q}{4\pi\varepsilon_0R}\right).`
 {: .equation }
 
 于是
 
-`\nabla\times\mathbf E =-\nabla\times\nabla \left(\frac{q}{4\pi\varepsilon_0R}\right)=0.`
+`\nabla\times\mathbf E =-\nabla\times\nabla \left(\dfrac{q}{4\pi\varepsilon_0R}\right)=0.`
 {: .equation }
 
 由叠加原理，
@@ -409,19 +409,19 @@ topic: 电磁学笔记
 
 从毕奥–萨伐尔定律出发，
 
-`\mathbf B =\frac{\mu_0}{4\pi} \iiint \mathbf J(\mathbf r')\times\frac{\mathbf R}{R^3}dV'.`
+`\mathbf B =\dfrac{\mu_0}{4\pi} \iiint \mathbf J(\mathbf r')\times\dfrac{\mathbf R}{R^3}dV'.`
 {: .equation }
 
 注意到
 
-`\begin{aligned} \mathbf J(\mathbf r')\times\frac{\mathbf R}{R^3} &=\nabla\frac1R\times\mathbf J(\mathbf r')\\ &=\nabla\times\frac{\mathbf J(\mathbf r')}{R}. \end{aligned}`
+`\begin{aligned} \mathbf J(\mathbf r')\times\dfrac{\mathbf R}{R^3} &=\nabla\dfrac{1}{R}\times\mathbf J(\mathbf r')\\ &=\nabla\times\dfrac{\mathbf J(\mathbf r')}{R}. \end{aligned}`
 {: .equation }
 
 这里 `\mathbf J(\mathbf r')` 对场点坐标而言是常量。
 
 于是
 
-`\mathbf B =\nabla\times \left( \frac{\mu_0}{4\pi} \iiint\frac{\mathbf J(\mathbf r')}{R}dV' \right).`
+`\mathbf B =\nabla\times \left( \dfrac{\mu_0}{4\pi} \iiint\dfrac{\mathbf J(\mathbf r')}{R}dV' \right).`
 {: .equation }
 
 由旋度的散度恒为零，
@@ -457,7 +457,7 @@ topic: 电磁学笔记
 
 令
 
-`\mathbf A= \frac{\mu_0}{4\pi} \iiint\frac{\mathbf J(\mathbf r')}{R}dV'.`
+`\mathbf A= \dfrac{\mu_0}{4\pi} \iiint\dfrac{\mathbf J(\mathbf r')}{R}dV'.`
 {: .equation }
 
 根据上一节，
@@ -472,17 +472,17 @@ topic: 电磁学笔记
 
 **第一步，证明 `\nabla\cdot\mathbf A=0`。**
 
-`\begin{aligned} \nabla\cdot\mathbf A &=\frac{\mu_0}{4\pi} \iiint\mathbf J\cdot\nabla\frac1R\,dV'\\ &=-\frac{\mu_0}{4\pi} \iiint\mathbf J\cdot\nabla'\frac1R\,dV'. \end{aligned}`
+`\begin{aligned} \nabla\cdot\mathbf A &=\dfrac{\mu_0}{4\pi} \iiint\mathbf J\cdot\nabla\dfrac{1}{R}\,dV'\\ &=-\dfrac{\mu_0}{4\pi} \iiint\mathbf J\cdot\nabla'\dfrac{1}{R}\,dV'. \end{aligned}`
 {: .equation }
 
 利用乘积求导公式，
 
-`\mathbf J\cdot\nabla'\frac1R =\nabla'\cdot\frac{\mathbf J}{R} -\frac{\nabla'\cdot\mathbf J}{R}.`
+`\mathbf J\cdot\nabla'\dfrac{1}{R} =\nabla'\cdot\dfrac{\mathbf J}{R} -\dfrac{\nabla'\cdot\mathbf J}{R}.`
 {: .equation }
 
 于是
 
-`\nabla\cdot\mathbf A =-\frac{\mu_0}{4\pi} \oiint_{S_\infty}\frac{\mathbf J}{R}\cdot d\mathbf S' +\frac{\mu_0}{4\pi} \iiint\frac{\nabla'\cdot\mathbf J}{R}dV'.`
+`\nabla\cdot\mathbf A =-\dfrac{\mu_0}{4\pi} \oiint_{S_\infty}\dfrac{\mathbf J}{R}\cdot d\mathbf S' +\dfrac{\mu_0}{4\pi} \iiint\dfrac{\nabla'\cdot\mathbf J}{R}dV'.`
 {: .equation }
 
 对于局域分布的稳恒电流，第一个积分因无穷远处电流消失而为零，第二个积分由连续性方程为零。
@@ -494,7 +494,7 @@ topic: 电磁学笔记
 
 **第二步，计算 `\nabla^2\mathbf A`。**
 
-`\begin{aligned} \nabla^2\mathbf A &=\frac{\mu_0}{4\pi} \iiint\mathbf J(\mathbf r') \nabla^2\frac1R\,dV'\\ &=-\mu_0\iiint\mathbf J(\mathbf r') \delta^{(3)}(\mathbf r-\mathbf r')dV'\\ &=-\mu_0\mathbf J(\mathbf r). \end{aligned}`
+`\begin{aligned} \nabla^2\mathbf A &=\dfrac{\mu_0}{4\pi} \iiint\mathbf J(\mathbf r') \nabla^2\dfrac{1}{R}\,dV'\\ &=-\mu_0\iiint\mathbf J(\mathbf r') \delta^{(3)}(\mathbf r-\mathbf r')dV'\\ &=-\mu_0\mathbf J(\mathbf r). \end{aligned}`
 {: .equation }
 
 最终得到
@@ -510,7 +510,7 @@ topic: 电磁学笔记
 
 | 定理 | 积分形式 | 微分形式 |
 |---|---|---|
-| 电场高斯定理 | `\displaystyle\oiint_S\mathbf E\cdot d\mathbf S=\frac{Q}{\varepsilon_0}` | `\displaystyle\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0}` |
+| 电场高斯定理 | `\displaystyle\oiint_S\mathbf E\cdot d\mathbf S=\dfrac{Q}{\varepsilon_0}` | `\displaystyle\nabla\cdot\mathbf E=\dfrac{\rho}{\varepsilon_0}` |
 | 静电场环路定理 | `\displaystyle\oint_L\mathbf E\cdot d\mathbf l=0` | `\displaystyle\nabla\times\mathbf E=0` |
 | 磁场高斯定理 | `\displaystyle\oiint_S\mathbf B\cdot d\mathbf S=0` | `\displaystyle\nabla\cdot\mathbf B=0` |
 | 安培环路定理 | `\displaystyle\oint_L\mathbf B\cdot d\mathbf l=\mu_0I` | `\displaystyle\nabla\times\mathbf B=\mu_0\mathbf J` |
@@ -551,7 +551,7 @@ topic: 电磁学笔记
 
 对于局域电荷分布，取无穷远为零电势点，
 
-`\boxed{ \varphi(\mathbf r)= \frac1{4\pi\varepsilon_0} \iiint\frac{\rho(\mathbf r')}{R}dV' }`
+`\boxed{ \varphi(\mathbf r)= \dfrac{1}{4\pi\varepsilon_0} \iiint\dfrac{\rho(\mathbf r')}{R}dV' }`
 {: .equation }
 
 特别注意，无限长带电直线、无限大带电平面等问题通常不能选取无穷远为零电势点。
@@ -565,12 +565,12 @@ topic: 电磁学笔记
 
 代入高斯定理，
 
-`\nabla\cdot(-\nabla\varphi) =\frac{\rho}{\varepsilon_0}.`
+`\nabla\cdot(-\nabla\varphi) =\dfrac{\rho}{\varepsilon_0}.`
 {: .equation }
 
 得到泊松方程
 
-`\boxed{\nabla^2\varphi=-\frac{\rho}{\varepsilon_0}}.`
+`\boxed{\nabla^2\varphi=-\dfrac{\rho}{\varepsilon_0}}.`
 {: .equation }
 
 无电荷区域中得到拉普拉斯方程
@@ -600,12 +600,12 @@ topic: 电磁学笔记
 
 由前面的推导，
 
-`\boxed{ \mathbf A(\mathbf r) =\frac{\mu_0}{4\pi} \iiint\frac{\mathbf J(\mathbf r')}{R}dV' }`
+`\boxed{ \mathbf A(\mathbf r) =\dfrac{\mu_0}{4\pi} \iiint\dfrac{\mathbf J(\mathbf r')}{R}dV' }`
 {: .equation }
 
 线电流形式为
 
-`\boxed{ \mathbf A(\mathbf r) =\frac{\mu_0 I}{4\pi} \oint_L\frac{d\mathbf l'}{R} }`
+`\boxed{ \mathbf A(\mathbf r) =\dfrac{\mu_0 I}{4\pi} \oint_L\dfrac{d\mathbf l'}{R} }`
 {: .equation }
 
 利用 Stokes 定理，
@@ -649,9 +649,9 @@ topic: 电磁学笔记
 | 类型 | 标量 | 矢量 |
 | 场与势 | `\mathbf E=-\nabla\varphi` | `\mathbf B=\nabla\times\mathbf A` |
 | 源 | `\rho` | `\mathbf J` |
-| 泊松方程 | `\nabla^2\varphi=-\rho/\varepsilon_0` | `\nabla^2\mathbf A=-\mu_0\mathbf J` |
+| 泊松方程 | `\nabla^2\varphi=-\dfrac{\rho}{\varepsilon_0}` | `\nabla^2\mathbf A=-\mu_0\mathbf J` |
 | 自由度 | 加常数 | 加梯度 |
-| 积分核 | `1/R` | `1/R` |
+| 积分核 | `\dfrac{1}{R}` | `\dfrac{1}{R}` |
 
 磁矢势的泊松方程采用库仑规范。
 
@@ -668,12 +668,12 @@ topic: 电磁学笔记
 
 在带电面两侧取一个无穷薄的小圆柱，由高斯定理，
 
-`(E_{2n}-E_{1n})\Delta S =\frac{\sigma\Delta S}{\varepsilon_0}.`
+`(E_{2n}-E_{1n})\Delta S =\dfrac{\sigma\Delta S}{\varepsilon_0}.`
 {: .equation }
 
 因此
 
-`\boxed{ \mathbf n\cdot(\mathbf E_2-\mathbf E_1) =\frac{\sigma}{\varepsilon_0} }`
+`\boxed{ \mathbf n\cdot(\mathbf E_2-\mathbf E_1) =\dfrac{\sigma}{\varepsilon_0} }`
 {: .equation }
 
 #### 切向分量
@@ -695,7 +695,7 @@ topic: 电磁学笔记
 
 而法向导数发生跃变，
 
-`\boxed{ \frac{\partial\varphi_2}{\partial n} -\frac{\partial\varphi_1}{\partial n} =-\frac{\sigma}{\varepsilon_0} }`
+`\boxed{ \dfrac{\partial\varphi_2}{\partial n} -\dfrac{\partial\varphi_1}{\partial n} =-\dfrac{\sigma}{\varepsilon_0} }`
 {: .equation }
 
 理想电偶极层需要另外讨论。
@@ -744,7 +744,7 @@ topic: 电磁学笔记
 
 积分得到
 
-`\iiint_V|\nabla u|^2dV =\oiint_{\partial V}u\frac{\partial u}{\partial n}dS=0.`
+`\iiint_V|\nabla u|^2dV =\oiint_{\partial V}u\dfrac{\partial u}{\partial n}dS=0.`
 {: .equation }
 
 由于被积函数非负，
@@ -773,20 +773,20 @@ topic: 电磁学笔记
 
 ### 7.1 典型静电场
 
-令 `k=1/(4\pi\varepsilon_0)`，`r` 表示相应径向距离。
+令 `k=\dfrac{1}{4\pi\varepsilon_0}`，`r` 表示相应径向距离。
 
 | 模型 | 电场大小或有向分量 | 推荐推导方法 |
 |---|---|---|
-| 点电荷 | `\displaystyle kQ/r^2` | 库仑定律 |
-| 无限长直线 | `\displaystyle\lambda/(2\pi\varepsilon_0r)` | 高斯定理、直接积分 |
-| 无限大平面 | `\displaystyle\lvert\sigma\rvert/(2\varepsilon_0)` | 高斯定理 |
-| 平行异号无限大平面内部 | `\displaystyle\lvert\sigma\rvert/\varepsilon_0` | 叠加原理 |
+| 点电荷 | `\dfrac{kQ}{r^2}` | 库仑定律 |
+| 无限长直线 | `\dfrac{\lambda}{2\pi\varepsilon_0r}` | 高斯定理、直接积分 |
+| 无限大平面 | `\dfrac{\lvert\sigma\rvert}{2\varepsilon_0}` | 高斯定理 |
+| 平行异号无限大平面内部 | `\dfrac{\lvert\sigma\rvert}{\varepsilon_0}` | 叠加原理 |
 | 均匀带电球壳内部 | `0` | 高斯定理 |
-| 均匀带电球壳外部 | `\displaystyle kQ/r^2` | 高斯定理 |
-| 均匀带电实心球内部 | `\displaystyle\rho r/(3\varepsilon_0)` | 高斯定理 |
-| 无限长均匀带电圆柱内部 | `\displaystyle\rho r/(2\varepsilon_0)` | 高斯定理 |
-| 均匀带电圆环轴线 | `\displaystyle kQz/(a^2+z^2)^{3/2}` | 直接积分 |
-| 均匀带电圆盘轴线 `z>0` | `\displaystyle\frac{\sigma}{2\varepsilon_0}\left(1-\frac z{\sqrt{a^2+z^2}}\right)` | 圆环积分 |
+| 均匀带电球壳外部 | `\dfrac{kQ}{r^2}` | 高斯定理 |
+| 均匀带电实心球内部 | `\dfrac{\rho r}{3\varepsilon_0}` | 高斯定理 |
+| 无限长均匀带电圆柱内部 | `\dfrac{\rho r}{2\varepsilon_0}` | 高斯定理 |
+| 均匀带电圆环轴线 | `\dfrac{kQz}{(a^2+z^2)^{3/2}}` | 直接积分 |
+| 均匀带电圆盘轴线 `z>0` | `\displaystyle\dfrac{\sigma}{2\varepsilon_0}\left(1-\dfrac{z}{\sqrt{a^2+z^2}}\right)` | 圆环积分 |
 
 #### 示例一：均匀带电实心球
 
@@ -799,17 +799,17 @@ topic: 电磁学笔记
 
 当 `r<a` 时，
 
-`E(r)4\pi r^2 =\frac{\rho}{\varepsilon_0}\frac43\pi r^3.`
+`E(r)4\pi r^2 =\dfrac{\rho}{\varepsilon_0}\dfrac{4}{3}\pi r^3.`
 {: .equation }
 
 当 `r>a` 时，
 
-`E(r)4\pi r^2=\frac Q{\varepsilon_0}.`
+`E(r)4\pi r^2=\dfrac{Q}{\varepsilon_0}.`
 {: .equation }
 
 所以
 
-`\boxed{ E(r)= \begin{cases} \displaystyle k\frac{Qr}{a^3},&r<a,\\[5pt] \displaystyle k\frac Q{r^2},&r\geq a. \end{cases} }`
+`\boxed{ E(r)= \begin{cases} \displaystyle k\dfrac{Qr}{a^3},&r<a,\\[5pt] \displaystyle k\dfrac{Q}{r^2},&r\geq a. \end{cases} }`
 {: .equation }
 
 取无穷远电势为零，
@@ -819,19 +819,19 @@ topic: 电磁学笔记
 
 得到
 
-`\boxed{ \varphi(r)= \begin{cases} \displaystyle\frac{kQ}{2a} \left(3-\frac{r^2}{a^2}\right),&r<a,\\[6pt] \displaystyle\frac{kQ}{r},&r\geq a. \end{cases} }`
+`\boxed{ \varphi(r)= \begin{cases} \displaystyle\dfrac{kQ}{2a} \left(3-\dfrac{r^2}{a^2}\right),&r<a,\\[6pt] \displaystyle\dfrac{kQ}{r},&r\geq a. \end{cases} }`
 {: .equation }
 
 #### 示例二：均匀带电圆环与圆盘
 
 圆环上各电荷元的横向场相互抵消，
 
-`dE_z=k\frac{dq}{a^2+z^2} \frac z{\sqrt{a^2+z^2}}.`
+`dE_z=k\dfrac{dq}{a^2+z^2} \dfrac{z}{\sqrt{a^2+z^2}}.`
 {: .equation }
 
 积分得到
 
-`E_z=\frac{kQz}{(a^2+z^2)^{3/2}}.`
+`E_z=\dfrac{kQz}{(a^2+z^2)^{3/2}}.`
 {: .equation }
 
 将圆盘分割成半径为 `s` 的无穷多个圆环，
@@ -841,7 +841,7 @@ topic: 电磁学笔记
 
 于是对于 `z>0`，
 
-`\begin{aligned} E_z &=2\pi k\sigma z \int_0^a\frac{s\,ds}{(s^2+z^2)^{3/2}}\\ &=\frac{\sigma}{2\varepsilon_0} \left(1-\frac z{\sqrt{a^2+z^2}}\right). \end{aligned}`
+`\begin{aligned} E_z &=2\pi k\sigma z \int_0^a\dfrac{s\,ds}{(s^2+z^2)^{3/2}}\\ &=\dfrac{\sigma}{2\varepsilon_0} \left(1-\dfrac{z}{\sqrt{a^2+z^2}}\right). \end{aligned}`
 {: .equation }
 
 令 `a\to\infty`，自然得到无限大带电平面的结果。
@@ -850,15 +850,15 @@ topic: 电磁学笔记
 
 | 模型 | 磁感应强度 | 推荐推导方法 |
 |---|---|---|
-| 无限长直导线 | `\displaystyle\frac{\mu_0I}{2\pi r}` | 安培环路定理 |
-| 半无限长直导线，在端点垂面内 | `\displaystyle\frac{\mu_0I}{4\pi r}` | 毕奥–萨伐尔定律 |
-| 圆心角为 `\alpha` 的圆弧中心 | `\displaystyle\frac{\mu_0I\alpha}{4\pi a}` | 毕奥–萨伐尔定律 |
-| 圆电流中心 | `\displaystyle\frac{\mu_0I}{2a}` | 毕奥–萨伐尔定律 |
-| 圆电流轴线 | `\displaystyle\frac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}}` | 毕奥–萨伐尔定律 |
-| 无限长均匀载流圆柱内部 | `\displaystyle\frac{\mu_0Ir}{2\pi a^2}` | 安培环路定理 |
-| 无限大均匀电流面两侧 | `\displaystyle\frac{\mu_0K}{2}` | 安培环路定理 |
+| 无限长直导线 | `\displaystyle\dfrac{\mu_0I}{2\pi r}` | 安培环路定理 |
+| 半无限长直导线，在端点垂面内 | `\displaystyle\dfrac{\mu_0I}{4\pi r}` | 毕奥–萨伐尔定律 |
+| 圆心角为 `\alpha` 的圆弧中心 | `\displaystyle\dfrac{\mu_0I\alpha}{4\pi a}` | 毕奥–萨伐尔定律 |
+| 圆电流中心 | `\displaystyle\dfrac{\mu_0I}{2a}` | 毕奥–萨伐尔定律 |
+| 圆电流轴线 | `\displaystyle\dfrac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}}` | 毕奥–萨伐尔定律 |
+| 无限长均匀载流圆柱内部 | `\displaystyle\dfrac{\mu_0Ir}{2\pi a^2}` | 安培环路定理 |
+| 无限大均匀电流面两侧 | `\displaystyle\dfrac{\mu_0K}{2}` | 安培环路定理 |
 | 无限长理想螺线管内部 | `\mu_0nI` | 安培环路定理 |
-| 理想环形螺线管内部 | `\displaystyle\frac{\mu_0NI}{2\pi r}` | 安培环路定理 |
+| 理想环形螺线管内部 | `\displaystyle\dfrac{\mu_0NI}{2\pi r}` | 安培环路定理 |
 
 其中 `n` 为单位长度匝数，`N` 为总匝数。
 
@@ -868,17 +868,17 @@ topic: 电磁学笔记
 
 由毕奥–萨伐尔定律，
 
-`dB=\frac{\mu_0I}{4\pi} \frac{a\,dz}{(a^2+z^2)^{3/2}}.`
+`dB=\dfrac{\mu_0I}{4\pi} \dfrac{a\,dz}{(a^2+z^2)^{3/2}}.`
 {: .equation }
 
 积分得到
 
-`\boxed{ B=\frac{\mu_0I}{4\pi a} \left[ \frac z{\sqrt{a^2+z^2}} \right]_{z_1}^{z_2} }`
+`\boxed{ B=\dfrac{\mu_0I}{4\pi a} \left[ \dfrac{z}{\sqrt{a^2+z^2}} \right]_{z_1}^{z_2} }`
 {: .equation }
 
 令 `z_1\to-\infty,\ z_2\to+\infty`，得到
 
-`B=\frac{\mu_0I}{2\pi a}.`
+`B=\dfrac{\mu_0I}{2\pi a}.`
 {: .equation }
 
 #### 示例二：圆电流轴线上的磁场
@@ -892,35 +892,35 @@ topic: 电磁学笔记
 
 所以
 
-`dB=\frac{\mu_0I}{4\pi} \frac{dl'}{a^2+z^2}.`
+`dB=\dfrac{\mu_0I}{4\pi} \dfrac{dl'}{a^2+z^2}.`
 {: .equation }
 
 横向分量因对称性抵消，轴向分量为
 
-`dB_z=dB\frac a{\sqrt{a^2+z^2}}.`
+`dB_z=dB\dfrac{a}{\sqrt{a^2+z^2}}.`
 {: .equation }
 
 于是
 
-`\boxed{ B_z =\frac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}} }`
+`\boxed{ B_z =\dfrac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}} }`
 {: .equation }
 
 #### 示例三：有限长螺线管
 
 将螺线管分割成连续分布的圆电流，每个长度微元包含 `n\,dz'` 匝。
 
-`B_z=\frac{\mu_0nIa^2}{2} \int_{z_1}^{z_2} \frac{dz'}{[a^2+(z-z')^2]^{3/2}}.`
+`B_z=\dfrac{\mu_0nIa^2}{2} \int_{z_1}^{z_2} \dfrac{dz'}{[a^2+(z-z')^2]^{3/2}}.`
 {: .equation }
 
 积分得
 
-`\boxed{ B_z=\frac{\mu_0nI}{2} \left[ \frac{z'-z}{\sqrt{a^2+(z'-z)^2}} \right]_{z_1}^{z_2} }`
+`\boxed{ B_z=\dfrac{\mu_0nI}{2} \left[ \dfrac{z'-z}{\sqrt{a^2+(z'-z)^2}} \right]_{z_1}^{z_2} }`
 {: .equation }
 
 可以进一步得到两个常用结论：
 
 - 无限长螺线管内部 `B=\mu_0nI`；
-- 很长螺线管端面中心 `B\approx\mu_0nI/2`。
+- 很长螺线管端面中心 `B\approx\dfrac{\mu_0nI}{2}`。
 
 ## 8. 电偶极子、磁偶极子与多极展开
 {: #part-8 }
@@ -934,12 +934,12 @@ topic: 电磁学笔记
 
 有
 
-`\begin{aligned} \frac1{|\mathbf r-\mathbf r'|} &=\frac1r \left( 1-\frac{2\mathbf r\cdot\mathbf r'}{r^2} +\frac{r'^2}{r^2} \right)^{-1/2}\\ &=\frac1r+\frac{\mathbf r\cdot\mathbf r'}{r^3}\\ &\quad+ \frac{3(\mathbf r\cdot\mathbf r')^2-r^2r'^2}{2r^5} +\cdots. \end{aligned}`
+`\begin{aligned} \dfrac{1}{|\mathbf r-\mathbf r'|} &=\dfrac{1}{r} \left( 1-\dfrac{2\mathbf r\cdot\mathbf r'}{r^2} +\dfrac{r'^2}{r^2} \right)^{-\frac{1}{2}}\\ &=\dfrac{1}{r}+\dfrac{\mathbf r\cdot\mathbf r'}{r^3}\\ &\quad+ \dfrac{3(\mathbf r\cdot\mathbf r')^2-r^2r'^2}{2r^5} +\cdots. \end{aligned}`
 {: .equation }
 
 这也可以写成勒让德多项式展开，
 
-`\boxed{ \frac1{|\mathbf r-\mathbf r'|} =\sum_{l=0}^{\infty} \frac{r'^l}{r^{l+1}}P_l(\cos\gamma) }`
+`\boxed{ \dfrac{1}{|\mathbf r-\mathbf r'|} =\sum_{l=0}^{\infty} \dfrac{r'^l}{r^{l+1}}P_l(\cos\gamma) }`
 {: .equation }
 
 其中 `r>r'`。
@@ -969,32 +969,32 @@ topic: 电磁学笔记
 
 将多极展开代入电势，
 
-`\varphi =k\iiint\rho(\mathbf r') \left( \frac1r+\frac{\mathbf r\cdot\mathbf r'}{r^3} +\cdots \right)dV'.`
+`\varphi =k\iiint\rho(\mathbf r') \left( \dfrac{1}{r}+\dfrac{\mathbf r\cdot\mathbf r'}{r^3} +\cdots \right)dV'.`
 {: .equation }
 
 整理得
 
-`\varphi =k\frac Qr +k\frac{\mathbf p\cdot\mathbf r}{r^3} +\cdots.`
+`\varphi =k\dfrac{Q}{r} +k\dfrac{\mathbf p\cdot\mathbf r}{r^3} +\cdots.`
 {: .equation }
 
 当 `Q=0` 且偶极项非零时，远场主要由偶极项决定，
 
-`\boxed{ \varphi_p =\frac1{4\pi\varepsilon_0} \frac{\mathbf p\cdot\mathbf r}{r^3} }`
+`\boxed{ \varphi_p =\dfrac{1}{4\pi\varepsilon_0} \dfrac{\mathbf p\cdot\mathbf r}{r^3} }`
 {: .equation }
 
 取负梯度，
 
-`\begin{aligned} \mathbf E &=-k\nabla[(\mathbf p\cdot\mathbf r)r^{-3}]\\ &=-k\left[ \frac{\mathbf p}{r^3} -\frac{3(\mathbf p\cdot\mathbf r)\mathbf r}{r^5} \right]. \end{aligned}`
+`\begin{aligned} \mathbf E &=-k\nabla[(\mathbf p\cdot\mathbf r)r^{-3}]\\ &=-k\left[ \dfrac{\mathbf p}{r^3} -\dfrac{3(\mathbf p\cdot\mathbf r)\mathbf r}{r^5} \right]. \end{aligned}`
 {: .equation }
 
 因此
 
-`\boxed{ \mathbf E_p= \frac1{4\pi\varepsilon_0r^3} [3(\mathbf p\cdot\hat{\mathbf r})\hat{\mathbf r} -\mathbf p] }`
+`\boxed{ \mathbf E_p= \dfrac{1}{4\pi\varepsilon_0r^3} [3(\mathbf p\cdot\hat{\mathbf r})\hat{\mathbf r} -\mathbf p] }`
 {: .equation }
 
 取极轴沿 `\mathbf p`，
 
-`\boxed{ E_r=\frac{2p\cos\theta}{4\pi\varepsilon_0r^3}, \qquad E_\theta=\frac{p\sin\theta}{4\pi\varepsilon_0r^3} }`
+`\boxed{ E_r=\dfrac{2p\cos\theta}{4\pi\varepsilon_0r^3}, \qquad E_\theta=\dfrac{p\sin\theta}{4\pi\varepsilon_0r^3} }`
 {: .equation }
 
 ### 8.4 磁偶极矩
@@ -1011,17 +1011,17 @@ topic: 电磁学笔记
 
 一般局域稳恒电流分布的磁偶极矩为
 
-`\boxed{ \mathbf m=\frac12 \iiint\mathbf r'\times\mathbf J(\mathbf r')dV' }`
+`\boxed{ \mathbf m=\dfrac{1}{2} \iiint\mathbf r'\times\mathbf J(\mathbf r')dV' }`
 {: .equation }
 
 对应的线电流形式为
 
-`\boxed{ \mathbf m=\frac I2\oint\mathbf r'\times d\mathbf l' }`
+`\boxed{ \mathbf m=\dfrac{I}{2}\oint\mathbf r'\times d\mathbf l' }`
 {: .equation }
 
 由有向面积公式
 
-`\mathbf S=\frac12\oint\mathbf r'\times d\mathbf l'`
+`\mathbf S=\dfrac{1}{2}\oint\mathbf r'\times d\mathbf l'`
 {: .equation }
 
 即可得到平面电流环的结果。
@@ -1030,12 +1030,12 @@ topic: 电磁学笔记
 
 从磁矢势出发，
 
-`\mathbf A =\frac{\mu_0I}{4\pi} \oint\frac{d\mathbf l'}{|\mathbf r-\mathbf r'|}.`
+`\mathbf A =\dfrac{\mu_0I}{4\pi} \oint\dfrac{d\mathbf l'}{|\mathbf r-\mathbf r'|}.`
 {: .equation }
 
 进行远场展开，
 
-`\mathbf A =\frac{\mu_0I}{4\pi} \left[ \frac1r\oint d\mathbf l' +\frac1{r^3}\oint (\mathbf r\cdot\mathbf r')d\mathbf l' +\cdots \right].`
+`\mathbf A =\dfrac{\mu_0I}{4\pi} \left[ \dfrac{1}{r}\oint d\mathbf l' +\dfrac{1}{r^3}\oint (\mathbf r\cdot\mathbf r')d\mathbf l' +\cdots \right].`
 {: .equation }
 
 第一项由于回路闭合而消失，
@@ -1050,17 +1050,17 @@ topic: 电磁学笔记
 
 可以得到
 
-`\oint(\mathbf r\cdot\mathbf r')d\mathbf l' =\frac12 \left(\oint\mathbf r'\times d\mathbf l'\right) \times\mathbf r.`
+`\oint(\mathbf r\cdot\mathbf r')d\mathbf l' =\dfrac{1}{2} \left(\oint\mathbf r'\times d\mathbf l'\right) \times\mathbf r.`
 {: .equation }
 
 于是
 
-`\boxed{ \mathbf A_m =\frac{\mu_0}{4\pi}\frac{\mathbf m\times\mathbf r}{r^3} }`
+`\boxed{ \mathbf A_m =\dfrac{\mu_0}{4\pi}\dfrac{\mathbf m\times\mathbf r}{r^3} }`
 {: .equation }
 
-对场点取旋度。令 `\mathbf F=\mathbf r/r^3`，在源区外有 `\nabla\cdot\mathbf F=0`，而 `\mathbf m` 与场点无关，故
+对场点取旋度。令 `\mathbf F=\dfrac{\mathbf r}{r^3}`，在源区外有 `\nabla\cdot\mathbf F=0`，而 `\mathbf m` 与场点无关，故
 
-`\begin{aligned} \mathbf B_m&=-\frac{\mu_0}{4\pi}(\mathbf m\cdot\nabla)\mathbf F\\ &=\frac{\mu_0}{4\pi r^3}\left[3(\mathbf m\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf m\right]. \end{aligned}`
+`\begin{aligned} \mathbf B_m&=-\dfrac{\mu_0}{4\pi}(\mathbf m\cdot\nabla)\mathbf F\\ &=\dfrac{\mu_0}{4\pi r^3}\left[3(\mathbf m\cdot\hat{\mathbf r})\hat{\mathbf r}-\mathbf m\right]. \end{aligned}`
 {: .equation }
 
 两种偶极场都按距离的三次方衰减。沿偶极轴和在赤道面上取等距离的两点，轴上场沿偶极矩方向，赤道面上的场方向相反，大小只有轴上的一半。这个结果可用来检查远场展开的符号和系数。
@@ -1081,7 +1081,7 @@ topic: 电磁学笔记
 
 取电偶极子中心为原点，正负电荷在均匀电场中受到反向的力。两力的力矩相加得到
 
-`\boldsymbol\tau_e=\tfrac12\mathbf l\times q\mathbf E+ (-\tfrac12\mathbf l)\times(-q\mathbf E)=\mathbf p\times\mathbf E.`
+`\boldsymbol\tau_e=\dfrac{1}{2}\mathbf l\times q\mathbf E+ (-\dfrac{1}{2}\mathbf l)\times(-q\mathbf E)=\mathbf p\times\mathbf E.`
 {: .equation }
 
 对于均匀磁场中的平面线圈，展开三重积，利用 `\oint\mathbf r'\cdot d\mathbf l'=0` 和第 8 节的有向面积公式，得到
@@ -1094,22 +1094,89 @@ topic: 电磁学笔记
 ## 10. 从静场到电磁感应
 {: #part-10 }
 
-静电场的环路积分为零。如果固定回路所围的磁通量随时间变化，法拉第电磁感应定律给出
+### 10.1 法拉第电磁感应定律
 
-`\oint_{\partial S}\mathbf E\cdot d\mathbf l =-\frac{d}{dt}\iint_S\mathbf B\cdot d\mathbf S.`
+取单匝闭合导线 `C(t)`，以它为边界张一张曲面 `S(t)`。先选定曲面的正法向，再用右手定则规定回路的正向。穿过回路的磁通量和沿回路的感应电动势满足
+
+`\Phi_B(t)=\iint_{S(t)}\mathbf B(\mathbf r,t)\cdot d\mathbf S,\qquad \boxed{\mathcal E=-\dfrac{d\Phi_B}{dt}}.`
 {: .equation }
 
-回路方向和面法向按右手定则配对。负号表示感应电流产生的磁场阻碍原磁通量的变化。由 Stokes 定理和曲面的任意性，
+负号体现楞次定律。若正向磁通量正在增加，感应电动势就沿回路负向。在闭合的电阻回路中，感应电流产生的磁场会阻碍这一变化。若各匝磁通量相同且绕向一致，`N` 匝串联线圈的总电动势为 `-N\dfrac{d\Phi_B}{dt}`。
 
-`\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}.`
+磁通量是一个积分。即使磁场保持不变，移动或转动回路也可能改变积分结果。反过来，即使导线固定，空间各点的磁场也可以随时间变化。下面在同一实验室参考系中，分别考察这两种情形。
+
+### 10.2 动生电动势
+
+先让磁场保持恒定。设导线元的速度为 `\mathbf u`，载流子相对导线的漂移速度为 `\mathbf w`。第 9 节的洛伦兹力公式给出
+
+`\dfrac{\mathbf F_B}{q}=(\mathbf u+\mathbf w)\times\mathbf B.`
 {: .equation }
 
-把 `\mathbf B=\nabla\times\mathbf A` 代入，得到 `\nabla\times(\mathbf E+\partial_t\mathbf A)=0`。在单连通区域内可以引入标量势，写成
+在细导线模型中，`\mathbf w` 沿导线切向，因此 `(\mathbf w\times\mathbf B)\cdot d\mathbf l=0`。把剩下的磁力沿回路积分，就得到动生电动势。
 
-`\mathbf E=-\nabla\varphi-\frac{\partial\mathbf A}{\partial t}.`
+`\boxed{\mathcal E_{\mathrm{动}}=\oint_{C(t)}(\mathbf u\times\mathbf B)\cdot d\mathbf l}`
 {: .equation }
 
-这就说明了第 5 节用电势差计算电场做功的适用范围。若回路本身也在运动，还要计入导线运动产生的磁力项 `\mathbf v\times\mathbf B`。
+**滑动导体棒。** 两条水平导轨相距 `L`，左端用导线连接，右端由一根沿 `y` 轴放置的导体棒接通。棒以速度 `v\mathbf e_x` 向右滑动，磁场 `\mathbf B=B\mathbf e_z` 垂直纸面向外。取正法向朝外，回路正向为逆时针，沿棒的积分方向就向上。
+
+只有棒在运动。由于 `\mathbf u\times\mathbf B=-vB\mathbf e_y`，正电荷受到向下的磁力，沿棒积分得到
+
+`\mathcal E_{\mathrm{动}}=\int_0^L(-vB)\,dy=-BLv.`
+{: .equation }
+
+设棒到左端的距离为 `x`，则 `\Phi_B=BLx`。由法拉第定律同样得到 `-\dfrac{d\Phi_B}{dt}=-BLv`。负号说明电流沿顺时针方向流动。
+
+磁力对单个电荷不做功，电阻消耗的能量从哪里来？设电流大小为 `I`，棒受到向左的安培力 `BIL`。忽略摩擦和自感，维持匀速所需的外力功率恰好是 `BILv=I|\mathcal E_{\mathrm{动}}|`。
+
+### 10.3 感生电动势
+
+现在固定回路，让磁场随时间变化。此时导线速度为零，推动电荷沿回路运动的是感生电场。积分曲面固定，可以把时间导数移入积分号内。
+
+`\boxed{\mathcal E_{\mathrm{感}}=\oint_C\mathbf E\cdot d\mathbf l=-\iint_S\dfrac{\partial\mathbf B}{\partial t}\cdot d\mathbf S}`
+{: .equation }
+
+静电场的闭合环路积分为零，因此上式中只有电场的非保守部分对电动势有贡献。由 Stokes 定理和曲面的任意性得到
+
+`\nabla\times\mathbf E=-\dfrac{\partial\mathbf B}{\partial t}.`
+{: .equation }
+
+把 `\mathbf B=\nabla\times\mathbf A` 代入，得到 `\nabla\times(\mathbf E+\partial_t\mathbf A)=0`。在单连通区域内引入标量势，便有
+
+`\mathbf E=-\nabla\varphi-\dfrac{\partial\mathbf A}{\partial t}.`
+{: .equation }
+
+**变化磁场外的电场。** 设半径为 `a` 的无限长理想螺线管内磁场为 `B(t)\mathbf e_z`，管外磁场忽略不计。取半径为 `r` 的同轴圆周，利用轴对称性，感生电场沿圆周的积分为 `2\pi r E_\theta`。当圆周扩大到管外，穿过它的磁通量仍为 `\pi a^2 B(t)`，因此
+
+`E_\theta(r)=-\begin{cases}\dfrac{r}{2}\dfrac{dB}{dt},&r\le a,\\[6pt]\dfrac{a^2}{2r}\dfrac{dB}{dt},&r>a.\end{cases}`
+{: .equation }
+
+管外一点的磁场可以为零，但绕管一周的电场环量仍可非零。只看导线所在位置的磁场，就会漏掉回路所围区域内的磁通变化。
+
+### 10.4 统一两种电动势
+
+回路和磁场同时变化时，怎样把磁通量的全导数拆开？在时间 `dt` 内，先固定曲面计算磁场的变化，再固定磁场计算边界的移动。两者同时变化产生的交叉项是二阶小量。
+
+沿正向的线元 `d\mathbf l` 移动 `\mathbf u\,dt`，扫出的有向面积元为 `\mathbf u\,dt\times d\mathbf l`。用散度定理和 `\nabla\cdot\mathbf B=0`，新旧曲面之间的磁通差可以用这条窄带上的磁通计算。由混合积的循环性质，
+
+`\mathbf B\cdot(\mathbf u\times d\mathbf l)=-(\mathbf u\times\mathbf B)\cdot d\mathbf l.`
+{: .equation }
+
+于是，磁通量的变化率为
+
+`\dfrac{d\Phi_B}{dt}=\iint_{S(t)}\dfrac{\partial\mathbf B}{\partial t}\cdot d\mathbf S-\oint_{C(t)}(\mathbf u\times\mathbf B)\cdot d\mathbf l.`
+{: .equation }
+
+两边取负号，再用第 10.3 节的环路积分替换第一项，就得到随导线运动、可连续形变的闭合回路上的统一公式。
+
+`\boxed{\begin{aligned}\mathcal E&=\mathcal E_{\mathrm{感}}+\mathcal E_{\mathrm{动}}\\[3pt]&=\oint_{C(t)}(\mathbf E+\mathbf u\times\mathbf B)\cdot d\mathbf l\\[3pt]&=-\dfrac{d\Phi_B}{dt}.\end{aligned}}`
+{: .equation }
+
+再看滑动导体棒。若均匀磁场也随时间变化，直接对 `\Phi_B=B(t)Lx(t)` 用乘积法则，
+
+`\mathcal E=\underbrace{\left(-Lx\dfrac{dB}{dt}\right)}_{\text{感生}}+\underbrace{\left(-BL\dfrac{dx}{dt}\right)}_{\text{动生}}.`
+{: .equation }
+
+棒向右移动时，若磁场恰好按面积增大的比例减弱，使 `Bx` 保持不变，两项就会抵消。计算时可以直接求磁通量的全导数，也可以分别计算两项再相加。两种算法已经包含相同的贡献，不能重复计入。
 
 [回到目录](#contents)
 
