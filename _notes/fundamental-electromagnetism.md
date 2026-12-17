@@ -20,7 +20,7 @@ topic: 电磁学笔记
 7. [典型电场与磁场模型](#part-7)
 8. [电偶极子、磁偶极子与多极展开](#part-8)
 9. [电磁场中的力与力矩](#part-9)
-10. [从静场到电磁感应](#part-10)
+10. [电磁感应基础](#part-10)
 
 ## 1. 数学基础
 {: #part-1 }
@@ -1068,33 +1068,105 @@ topic: 电磁学笔记
 ## 9. 电磁场中的力与力矩
 {: #part-9 }
 
-### 9.1 从单个电荷到一段导线
+### 9.1 洛伦兹力
 
-电荷在外场中受到洛伦兹力。把同一体积元内各种载流子的受力相加，就得到力密度。
+电荷量为 `q` 的粒子以速度 `\mathbf v` 运动。实验给出的洛伦兹力定律为
 
-`\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B),\qquad \mathbf f=\rho\mathbf E+\mathbf J\times\mathbf B.`
+`\boxed{\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)}.`
 {: .equation }
 
-磁力与速度垂直，所以单个电荷的动能变化率为 `q\mathbf E\cdot\mathbf v`。对细导线的截面积分，磁力项给出 `\mathrm{d}\mathbf F=I\,\mathrm{d}\mathbf l\times\mathbf B`。在均匀磁场中，闭合回路的合力为零，因为 `\oint \mathrm{d}\mathbf l=0`。
+这里的场取粒子所在处的外场，排除粒子自身的奇异场。将力与速度点乘，磁力项含有两个相同矢量的混合积，因而为零。
 
-### 9.2 合力为零时，力矩也为零吗？
-
-取电偶极子中心为原点，正负电荷在均匀电场中受到反向的力。两力的力矩相加得到
-
-`\boldsymbol\tau_e=\dfrac{1}{2}\mathbf l\times q\mathbf E+ (-\dfrac{1}{2}\mathbf l)\times(-q\mathbf E)=\mathbf p\times\mathbf E.`
+`\dfrac{\mathrm{d}T}{\mathrm{d}t}=\mathbf F\cdot\mathbf v=q\mathbf E\cdot\mathbf v+q(\mathbf v\times\mathbf B)\cdot\mathbf v=q\mathbf E\cdot\mathbf v.`
 {: .equation }
 
-对于均匀磁场中的平面线圈，展开三重积，利用 `\oint\mathbf r'\cdot \mathrm{d}\mathbf l'=0` 和第 8 节的有向面积公式，得到
+磁场可以改变动量方向，单个粒子的动能 `T` 只通过电场力改变。下文采用非相对论近似，忽略其他力。
 
-`\boldsymbol\tau_m=I\oint(\mathbf r'\cdot\mathbf B)\,\mathrm{d}\mathbf l' =\mathbf m\times\mathbf B.`
+### 9.2 带电粒子在匀强磁场中的运动
+
+先令 `\mathbf E=0`。将速度分解为 `\mathbf v=\mathbf v_\parallel+\mathbf v_\perp`。沿磁场方向没有力，平行分量保持不变。垂直平面内磁力始终垂直于 `\mathbf v_\perp`，提供圆周运动的向心力。
+
+`|q|v_\perp B=\dfrac{mv_\perp^2}{r},\qquad \boxed{r=\dfrac{mv_\perp}{|q|B},\quad \omega_c=\dfrac{|q|B}{m},\quad T_c=\dfrac{2\pi m}{|q|B}}.`
 {: .equation }
 
-由 `\mathrm{d}U=-\tau_\theta\,\mathrm{d}\theta` 对夹角积分，取垂直时势能为零，得到 `U_e=-\mathbf p\cdot\mathbf E` 和 `U_m=-\mathbf m\cdot\mathbf B`。外场在偶极子尺度上缓慢变化时，保持偶极矩不变，对位置取负梯度即可求出偶极近似下的合力。
+电荷变号时回旋方向反转。两个分量都非零时，轨迹为螺旋线，每转一周沿磁场方向的位移为 `v_\parallel T_c`，螺距为其绝对值。
 
-## 10. 从静场到电磁感应
+**正交电磁场中的漂移。** 再加上垂直于磁场的匀强电场。令 `\mathbf v=\mathbf v_D+\mathbf w`，选择垂直于磁场的恒定速度使 `\mathbf E+\mathbf v_D\times\mathbf B=0`。两边右叉乘 `\mathbf B`，由 `(\mathbf v_D\times\mathbf B)\times\mathbf B=-B^2\mathbf v_D` 得
+
+`\boxed{\mathbf v_D=\dfrac{\mathbf E\times\mathbf B}{B^2}},\qquad m\dfrac{\mathrm{d}\mathbf w}{\mathrm{d}t}=q\mathbf w\times\mathbf B.`
+{: .equation }
+
+在随 `\mathbf v_D` 平移的坐标系里，运动方程恢复为纯磁场中的形式。正负电荷的回旋方向相反，回旋中心的横向漂移速度却相同。
+
+### 9.3 安培力与力密度
+
+设第 `s` 类载流子的数密度、电荷量和平均速度为 `n_s,q_s,\mathbf v_s`。将体积元内各类粒子的洛伦兹力相加，再除以体积，得到
+
+`\begin{aligned}\mathbf f&=\sum_s n_s q_s(\mathbf E+\mathbf v_s\times\mathbf B)\\[3pt]&=\left(\sum_s n_sq_s\right)\mathbf E+\left(\sum_s n_sq_s\mathbf v_s\right)\times\mathbf B\\[3pt]&=\boxed{\rho\mathbf E+\mathbf J\times\mathbf B}.\end{aligned}`
+{: .equation }
+
+电中性导线中，正负电荷对 `\rho` 的贡献抵消，但它们的速度不同，`\mathbf J` 仍可非零。对外磁场在截面上近似均匀的细导线，沿电流方向取线元，利用第 2 节的电流元关系，
+
+`\mathrm{d}\mathbf F_B=\left(\int_S J\,\mathrm{d}S\right)\mathrm{d}\mathbf l\times\mathbf B=\boxed{I\,\mathrm{d}\mathbf l\times\mathbf B}.`
+{: .equation }
+
+### 9.4 两根平行长直导线间的作用力
+
+两根无限长直导线相距 `a`，电流大小分别为 `I_1,I_2`。导线 1 在导线 2 处产生的磁场与导线垂直，因此长度 `L` 上的受力大小满足
+
+`B_1=\dfrac{\mu_0 I_1}{2\pi a},\qquad \boxed{\dfrac{F_2}{L}=I_2 B_1=\dfrac{\mu_0 I_1 I_2}{2\pi a}}.`
+{: .equation }
+
+若两电流都沿 `+z` 方向，导线 2 位于导线 1 的 `+x` 侧，则 `\mathbf B_1` 沿 `+y` 方向，导线 2 受力沿 `-x` 方向。反向其中一根导线的电流，力也反向。因此同向相吸，反向相斥。
+
+### 9.5 电偶极子所受的力与力矩
+
+取电偶极子中心为参考点，`\mathbf l` 从负电荷指向正电荷。在匀强电场中，两电荷受力大小相等、方向相反，合力为零，力矩却相加。
+
+`\boldsymbol\tau_e=\dfrac{\mathbf l}{2}\times q\mathbf E+\left(-\dfrac{\mathbf l}{2}\right)\times(-q\mathbf E)=\boxed{\mathbf p\times\mathbf E}.`
+{: .equation }
+
+若外场在偶极子尺度上缓慢变化，将两端的场在中心 `\mathbf r` 处作一阶 Taylor 展开，常数项抵消，一阶项相加。
+
+`\begin{aligned}\mathbf F_e&=q\left[\mathbf E\left(\mathbf r+\dfrac{\mathbf l}{2}\right)-\mathbf E\left(\mathbf r-\dfrac{\mathbf l}{2}\right)\right]\\[3pt]&\simeq q(\mathbf l\cdot\nabla)\mathbf E=(\mathbf p\cdot\nabla)\mathbf E.\end{aligned}`
+{: .equation }
+
+在静电场中 `\nabla\times\mathbf E=0`，固定 `\mathbf p` 对位置求导，便有 `\mathbf F_e=\nabla(\mathbf p\cdot\mathbf E)`。
+
+### 9.6 磁偶极子所受的力与力矩
+
+在匀强磁场中，闭合电流环所受合力为 `I(\oint\mathrm{d}\mathbf l')\times\mathbf B=0`。以线圈中心为原点，展开力矩中的三重叉积，
+
+`\begin{aligned}\boldsymbol\tau_m&=I\oint\mathbf r'\times(\mathrm{d}\mathbf l'\times\mathbf B)\\[3pt]&=I\oint(\mathbf r'\cdot\mathbf B)\,\mathrm{d}\mathbf l'-I\mathbf B\oint\mathbf r'\cdot\mathrm{d}\mathbf l'.\end{aligned}`
+{: .equation }
+
+第二项中的积分为 `\dfrac{1}{2}\oint\mathrm{d}(r'^2)=0`。第一项利用第 8 节的有向面积公式，得到
+
+`\boldsymbol\tau_m=\left(\dfrac{I}{2}\oint\mathbf r'\times\mathrm{d}\mathbf l'\right)\times\mathbf B=\boxed{\mathbf m\times\mathbf B}.`
+{: .equation }
+
+两种力矩都使偶极矩趋向外场方向。由 `\mathrm{d}U=-\tau_\theta\,\mathrm{d}\theta` 对夹角积分，取垂直时势能为零，得到 `U_e=-\mathbf p\cdot\mathbf E` 和 `U_m=-\mathbf m\cdot\mathbf B`。
+
+在缓慢变化的外磁场中，保持小线圈的磁矩不变，对势能取负梯度。用矢量恒等式展开可见
+
+`\boxed{\mathbf F_m=\nabla(\mathbf m\cdot\mathbf B)}=(\mathbf m\cdot\nabla)\mathbf B+\mathbf m\times(\nabla\times\mathbf B).`
+{: .equation }
+
+若线圈所在的真空区域没有外部电流，静磁场满足 `\nabla\times\mathbf B=0`，此时才能直接略去旋度项。一般情况下，两种写法并不等价。
+
+## 10. 电磁感应基础
 {: #part-10 }
 
-### 10.1 法拉第电磁感应定律
+### 10.1 电动势
+
+在同一时刻沿闭合回路正向积分，单位正电荷受到的非静电力沿回路的环量称为电动势。若驱动力只来自电磁感应，导线元在实验室系中的速度为 `\mathbf u`，则
+
+`\mathcal E=\oint_{C(t)}\dfrac{\mathbf F_{\text{非静电}}}{q}\cdot\mathrm{d}\mathbf l=\oint_{C(t)}(\mathbf E+\mathbf u\times\mathbf B)\cdot\mathrm{d}\mathbf l.`
+{: .equation }
+
+这里可以写入总电场，因为静电场沿闭合回路的积分为零。电动势的单位是伏特，正负号取决于选定的回路方向。
+
+### 10.2 法拉第电磁感应定律
 
 取单匝闭合导线 `C(t)`，以它为边界张一张曲面 `S(t)`。先选定曲面的正法向，再用右手定则规定回路的正向。穿过回路的磁通量和沿回路的感应电动势满足
 
@@ -1103,9 +1175,14 @@ topic: 电磁学笔记
 
 负号体现楞次定律。若正向磁通量正在增加，感应电动势就沿回路负向。在闭合的电阻回路中，感应电流产生的磁场会阻碍这一变化。若各匝磁通量相同且绕向一致，`N` 匝串联线圈的总电动势为 `-N\dfrac{\mathrm{d}\Phi_B}{\mathrm{d}t}`。
 
-磁通量是一个积分。即使磁场保持不变，移动或转动回路也可能改变积分结果。反过来，即使导线固定，空间各点的磁场也可以随时间变化。下面在同一实验室参考系中，分别考察这两种情形。
+各匝磁通不同时，按串联绕向对每匝磁通取符号，定义磁链
 
-### 10.2 动生电动势
+`\Psi=\sum_{i=1}^N\Phi_i,\qquad \boxed{\mathcal E=-\dfrac{\mathrm{d}\Psi}{\mathrm{d}t}}.`
+{: .equation }
+
+法拉第定律是一条独立的实验定律，单靠静电场和静磁场的四个基本方程无法推出它。即使磁场保持不变，移动或转动回路也可能改变积分结果。反过来，即使导线固定，空间各点的磁场也可以随时间变化。下面在同一实验室参考系中，分别考察这两种情形。
+
+### 10.3 动生电动势
 
 先让磁场保持恒定。设导线元的速度为 `\mathbf u`，载流子相对导线的漂移速度为 `\mathbf w`。第 9 节的洛伦兹力公式给出
 
@@ -1116,6 +1193,8 @@ topic: 电磁学笔记
 
 `\boxed{\mathcal E_{\mathrm{动}}=\oint_{C(t)}(\mathbf u\times\mathbf B)\cdot \mathrm{d}\mathbf l}`
 {: .equation }
+
+若只考察从 `A` 到 `B` 的一段导体，动生电动势为 `\mathcal E_{AB}=\int_A^B(\mathbf u\times\mathbf B)\cdot\mathrm{d}\mathbf l`。
 
 **滑动导体棒。** 两条水平导轨相距 `L`，左端用导线连接，右端由一根沿 `y` 轴放置的导体棒接通。棒以速度 `v\mathbf e_x` 向右滑动，磁场 `\mathbf B=B\mathbf e_z` 垂直纸面向外。取正法向朝外，回路正向为逆时针，沿棒的积分方向就向上。
 
@@ -1128,7 +1207,14 @@ topic: 电磁学笔记
 
 磁力对单个电荷不做功，电阻消耗的能量从哪里来？设电流大小为 `I`，棒受到向左的安培力 `BIL`。忽略摩擦和自感，维持匀速所需的外力功率恰好是 `BILv=I|\mathcal E_{\mathrm{动}}|`。
 
-### 10.3 感生电动势
+**转动导体棒。** 长为 `L` 的棒绕一端以角速度 `\omega\mathbf e_z` 转动，匀强磁场为 `B\mathbf e_z`。距轴 `r` 处的速度为 `\omega r\mathbf e_\theta`，磁力对正电荷沿径向向外。由轴端向外端积分，
+
+`\mathcal E_{\text{轴端}\to\text{外端}}=\int_0^L B\omega r\,\mathrm{d}r=\dfrac{1}{2}B\omega L^2.`
+{: .equation }
+
+棒上各点速度不同，平均速率只有外端速率的一半，这就是系数 `\dfrac{1}{2}` 的来源。
+
+### 10.4 感生电动势与涡旋电场
 
 现在固定回路，让磁场随时间变化。此时导线速度为零，推动电荷沿回路运动的是感生电场。积分曲面固定，可以把时间导数移入积分号内。
 
@@ -1152,7 +1238,7 @@ topic: 电磁学笔记
 
 管外一点的磁场可以为零，但绕管一周的电场环量仍可非零。只看导线所在位置的磁场，就会漏掉回路所围区域内的磁通变化。
 
-### 10.4 统一两种电动势
+### 10.5 动生与感生电动势的统一
 
 回路和磁场同时变化时，怎样把磁通量的全导数拆开？在时间 `\mathrm{d}t` 内，先固定曲面计算磁场的变化，再固定磁场计算边界的移动。两者同时变化产生的交叉项是二阶小量。
 
@@ -1166,7 +1252,7 @@ topic: 电磁学笔记
 `\dfrac{\mathrm{d}\Phi_B}{\mathrm{d}t}=\iint_{S(t)}\dfrac{\partial\mathbf B}{\partial t}\cdot \mathrm{d}\mathbf S-\oint_{C(t)}(\mathbf u\times\mathbf B)\cdot \mathrm{d}\mathbf l.`
 {: .equation }
 
-两边取负号，再用第 10.3 节的环路积分替换第一项，就得到随导线运动、可连续形变的闭合回路上的统一公式。
+两边取负号，再用第 10.4 节的环路积分替换第一项，就得到随导线运动、可连续形变的闭合回路上的统一公式。
 
 `\boxed{\begin{aligned}\mathcal E&=\mathcal E_{\mathrm{感}}+\mathcal E_{\mathrm{动}}\\[3pt]&=\oint_{C(t)}(\mathbf E+\mathbf u\times\mathbf B)\cdot \mathrm{d}\mathbf l\\[3pt]&=-\dfrac{\mathrm{d}\Phi_B}{\mathrm{d}t}.\end{aligned}}`
 {: .equation }
